@@ -1,0 +1,1140 @@
+<!doctype html>
+
+<html class="dark" lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#201f1f",
+              error: "#ff6e84",
+              "primary-dim": "#9c42f4",
+              "secondary-container": "#692886",
+              "on-tertiary": "#62041f",
+              "inverse-primary": "#8523dd",
+              tertiary: "#ff8b9a",
+              "on-tertiary-fixed": "#39000e",
+              "on-error-container": "#ffb2b9",
+              "tertiary-container": "#f7798b",
+              "surface-container-lowest": "#000000",
+              "primary-container": "#c185ff",
+              "tertiary-fixed": "#ff909e",
+              "on-secondary-fixed-variant": "#743391",
+              primary: "#ca98ff",
+              "secondary-fixed": "#f0c1ff",
+              "surface-container-low": "#131313",
+              "on-primary": "#46007d",
+              "on-background": "#ffffff",
+              outline: "#777575",
+              "on-primary-container": "#350062",
+              "surface-tint": "#ca98ff",
+              "on-secondary-fixed": "#540f72",
+              "outline-variant": "#494847",
+              "on-primary-fixed-variant": "#420078",
+              "on-tertiary-fixed-variant": "#711229",
+              "tertiary-fixed-dim": "#fa7c8d",
+              "surface-container": "#1a1919",
+              "surface-container-highest": "#262626",
+              "error-container": "#a70138",
+              "on-secondary-container": "#efc0ff",
+              "inverse-surface": "#fcf8f8",
+              surface: "#0e0e0e",
+              "on-tertiary-container": "#4d0015",
+              "on-error": "#490013",
+              "on-surface-variant": "#adaaaa",
+              "secondary-dim": "#d18aee",
+              background: "#0e0e0e",
+              "inverse-on-surface": "#565554",
+              "tertiary-dim": "#f47788",
+              "on-secondary": "#520c70",
+              "secondary-fixed-dim": "#e9aeff",
+              "primary-fixed": "#c185ff",
+              "on-surface": "#ffffff",
+              secondary: "#e097fd",
+              "surface-bright": "#2c2c2c",
+              "primary-fixed-dim": "#b772ff",
+              "surface-variant": "#262626",
+              "on-primary-fixed": "#000000",
+              "surface-dim": "#0e0e0e",
+              "error-dim": "#d73357",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Plus Jakarta Sans"],
+              label: ["Plus Jakarta Sans"],
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        justify-items: center;
+      }
+
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      body {
+        background-color: #0e0e0e;
+        color: #ffffff;
+        scroll-behavior: smooth;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0e0e0e;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #262626;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #ca98ff;
+      }
+    </style>
+  </head>
+  <body class="font-body selection:bg-primary/30">
+    <!-- SideNavBar -->
+    <aside
+      class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#131313] flex flex-col py-8 px-4 no-border shadow-[20px_0_40px_rgba(138,43,226,0.08)] z-40 font-['Manrope'] tracking-tight"
+    >
+      <div class="mb-10 px-2">
+        <div class="flex items-center gap-3 mb-6">
+          <div
+            class="w-10 h-10 rounded-full bg-primary flex items-center justify-center overflow-hidden"
+          >
+            <img
+              alt="User profile avatar"
+              class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjg-xh-_nKfRUQmQFg9sY9WCp0ehjkqVyfeEQPzQH2Bw_nXW11eCibZMRY7QCsgAyjXi7cihKSHe_EX60qzehuPSDYolmNsx_VppF6RhZyvd8SxlUXjuGNhkP9OyeFwRETWcQrcQEHEZqoXcd9LNrPF9_7mzCeVR2XHjJ08raHoJMV4kZ9nt8w1CRtDSFDkmxsmUWP3KXM7ycjJpFTvmHOhJ7-p01yW4aa8O87TjBzrDUrVc-ZdMuexWCH0aZn8BUOd50nKmENZuc"
+            />
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold text-[#ca98ff]">Portfólio 166</h2>
+            <p
+              class="text-[10px] uppercase tracking-widest text-on-surface-variant"
+            >
+              Guia dos mês
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- menu esquerda guia -->
+      <nav class="flex-1 space-y-1">
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#ca98ff] font-bold bg-[#262626]/40"
+          href="#mes-01"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">01 - quem sou eu </span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-02"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">02 - Senac</span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-03"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">03 - atividade em grupo</span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-04"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">04 - Capsula do tempo</span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-05"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">05 - Nova House </span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-06"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">06 - treinamento </span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-07"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today
+          </span>
+          <span class="text-sm">07 - american diner </span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-08"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">08 - dilema das redes </span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-09"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">09 - festa julina </span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-10"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">10 - Layout de empresas </span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-11"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">11 - Palestra Piu </span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-12"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">12 - Oficina de fotos</span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-13"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">13 - cliente oculto</span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-14"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">14 - Pausas sinuca</span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-15"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">15 - casa aberta</span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-16"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">16 - Dia A</span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-17"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">17 - Pausa comida e resenha</span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-18"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">18 - Sesc</span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-19"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">19 - Sexualidade </span>
+        </a>
+        <a
+          class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-[#adaaaa] hover:text-[#ca98ff] hover:bg-[#201f1f]"
+          href="#mes-20"
+        >
+          <span
+            class="material-symbols-outlined text-lg"
+            data-icon="calendar_today"
+            >calendar_today</span
+          >
+          <span class="text-sm">20 - Fim</span>
+        </a>
+      </nav>
+    </aside>
+    <!-- TopNavBar -->
+    <header
+      class="fixed top-0 right-0 w-[calc(100%-16rem)] z-50 bg-[#262626]/60 backdrop-blur-md flex justify-between items-center h-16 px-8 no-border shadow-sm"
+    >
+      <div class="flex items-center gap-4">
+        <span
+          class="font-['Manrope'] uppercase tracking-widest text-xs font-black text-[#ca98ff]"
+          >Portfólio e Aprendizagem 166</span
+        >
+      </div>
+      <div class="flex items-center gap-6">
+        <div
+          class="relative flex items-center bg-surface-container-low px-4 py-1.5 rounded-full ring-1 ring-outline/10"
+        >
+          <span
+            class="material-symbols-outlined text-on-surface-variant text-sm"
+            data-icon="search"
+            >search</span
+          >
+          <input
+            class="bg-transparent border-none focus:ring-0 text-xs text-on-surface ml-2 w-48 font-body"
+            placeholder="Buscar módulos..."
+            type="text"
+          />
+        </div>
+        <div class="flex items-center gap-4 text-[#adaaaa]">
+          <button>
+            <img height="60px" width="60px" src="img/Senac_logo.png" alt="" />
+          </button>
+          <button
+            class="hover:text-white transition-colors material-symbols-outlined"
+            data-icon="settings"
+          >
+            settings
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content Canvas -->
+    <main class="ml-64 pt-16 min-h-screen">
+      <!-- Hero Section -->
+      <section
+        class="grid min-h-[80vh] flex flex-col justify-center px-16 relative overflow-hidden bg-surface"
+      >
+        <div>
+          <div
+            class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2"
+          ></div>
+          <div class="relative z-10 max-w-4xl">
+            <span
+              class="inline-block px-4 py-1 rounded-full bg-secondary-container/20 text-primary font-label text-xs uppercase tracking-[0.2em] mb-6"
+              >Jornada de 18 &amp; historia</span
+            >
+            <h1
+              class="font-headline text-7xl font-extrabold tracking-tighter mb-8 leading-[1.1]"
+            >
+              Portfólio e <br />
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-br from-primary to-primary-container"
+                >Aprendizagem 166</span
+              >
+            </h1>
+            <p
+              class="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl"
+            >
+              Relato de uma carreira de jovem aprendiz no Magazine luiza durante
+              18 meses de jovem aprendiz
+            </p>
+          </div>
+
+          <div
+            class="absolute bottom-16 left-16 flex items-center gap-4 text-on-surface-variant/50"
+          >
+            <span
+              class="material-symbols-outlined animate-bounce"
+              data-icon="expand_more"
+              >expand_more</span
+            >
+            <span class="text-xs uppercase tracking-widest font-label"
+              >Role para explorar a jornada</span
+            >
+          </div>
+        </div>
+        <div>
+          <img
+            width="320px"
+            height="320px"
+            src="img/Senac_logo.png"
+            alt="senacicon"
+          />
+        </div>
+      </section>
+
+      <!-- Learning Journey -->
+      <div class="space-y-40 py-32">
+        <!-- Mês-01 -->
+        <section class="px-16 scroll-mt-24" id="mes-01">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-5">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >01</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Quem sou eu?
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -left-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Sou o João Vitor, quando inicei no MagazineLuiza tinha 17 anos
+                  e terminei o contrato com quase 19 anos. E atuei no backoffice
+                </p>
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 01 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/foto_minha.jpeg"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-02 -->
+        <section class="px-16 scroll-mt-24" id="mes-02">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-7 order-2 lg:order-1">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 02 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/foto_turma.jpg"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 order-1 lg:order-2">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >02</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Mês-02: Curso Senac
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -right-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  No primeiro dia fomos recebidos pelo Prof pardal que ensinou
+                  muitas taredas, reflexões e ações
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-03 -->
+        <section class="px-16 scroll-mt-24" id="mes-03">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-5">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >03</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Atividade em grupo
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -left-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Nos primeiros dias de Senac, fizemos uma atividade com a turma
+                  toda para ensinar trabalho em grupo.
+                </p>
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <video width="640" height="360" controls>
+                  <source src="img/laranja.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-04 -->
+        <section class="px-16 scroll-mt-24" id="mes-04">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-7 order-2 lg:order-1">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 04 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/capsula_do_tempo.png"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 order-1 lg:order-2">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >04</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Capsula do tempo
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -right-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Fizemos cartas para nos mesmo sobre o que esperamos sobre o
+                  curso, da empresa, experiencias e sobre a carreira no
+                  Magazine.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-05 -->
+        <section class="px-16 scroll-mt-24" id="mes-05">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-5">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >05</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Nova House
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -left-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Visita Nova House, uma empresa de tecnologia que uma das suas
+                  caracteristicas é não trabalhar nas Quartas-feiras
+                </p>
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 05 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/nova_hause.png"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-06 -->
+        <section class="px-16 scroll-mt-24" id="mes-06">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-7 order-2 lg:order-1">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 06 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/treinamento.jpg"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 order-1 lg:order-2">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >06</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Treinamento Magalu
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -right-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Depois de alguns dias de introdução no Senac, entramos no
+                  magazine dia 09/12/2024 com treinamento que durou até o final
+                  de dezembro. Conhecendo novas pessoas, ganhando novas
+                  experiencia e estourando pausas
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-07 -->
+        <section class="px-16 scroll-mt-24" id="mes-07">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-5">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >07</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                American diner
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -left-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Palestra AmericanDiner feito pelo Gabriel que contou sua
+                  historia e como ele criou a sua empresa (ele foi jovem
+                  aprendiz do Magazine)
+                </p>
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 07 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/gabriel_lanche.jpg"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-08 -->
+        <section class="px-16 scroll-mt-24" id="mes-08">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-7 order-2 lg:order-1">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 08 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/dilema_das_redes.jpg"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 order-1 lg:order-2">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >08</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Dilema das redes
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -right-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Vimos o documentario do Dilema das redes e o debate.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-09 -->
+        <section class="px-16 scroll-mt-24" id="mes-09">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-5">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >09</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Festa Julina
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -left-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  <video width="640" height="360" controls>
+                    <source src="img/leo.mp4" type="video/mp4" />
+                  </video>
+                </p>
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 09 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/festa_junina.jpg"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-10 -->
+        <section class="px-16 scroll-mt-24" id="mes-10">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-7 order-2 lg:order-1">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 10 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/layout_empresas.jpg"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 order-1 lg:order-2">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >10</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Layout de empresas
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -right-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Fizemos uma criação de um projeto de uma empresa, a construção
+                  no Minecraft e apresentamos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-11 -->
+        <section class="px-16 scroll-mt-24" id="mes-11">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-5">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >11</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Palestra Piu - Drogas
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -left-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Vimos a palestra do Piu sobre drogas e como isso impacta nas
+                  novas vidas.
+                </p>
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 11 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/palestra_droga_piu.jpg"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-12 -->
+        <section class="px-16 scroll-mt-24" id="mes-12">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-7 order-2 lg:order-1">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 12 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/oficina_de_fotos.JPG"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 order-1 lg:order-2">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >12</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Oficina de fotos
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -right-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Pardal fez a boa e liberou as cameras para tirar fotos
+                  incriveis.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-13 -->
+        <section class="px-16 scroll-mt-24" id="mes-13">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-5">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >13</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Cliente oculto
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -left-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Fomos para o centro e entramos em varias lojas para ver
+                  experiencias de atendimento
+                </p>
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 13 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/Cliente_oculto.jpeg"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-14 -->
+        <section class="px-16 scroll-mt-24" id="mes-14">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-7 order-2 lg:order-1">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 14 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/pausa_sinuca.jpeg"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 order-1 lg:order-2">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >14</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Pausas sinuca
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -right-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Nem so de ticket da para viver, tem q ter q resenha
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-15 -->
+        <section class="px-16 scroll-mt-24" id="mes-15">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-5">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >15</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Casa aberta
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -left-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  A casa aberta foi um evento que recebemos escolas para ver os
+                  projetos dos cursos
+                </p>
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 15 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/casa_aberta.jpeg"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-16 -->
+        <section class="px-16 scroll-mt-24" id="mes-16">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-7 order-2 lg:order-1">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 16 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/dia_A.jpg"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 order-1 lg:order-2">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >16</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Dia A
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -right-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Dia A foi um dia que recebemos diversas empresas para fazer
+                  entrevista com jovens, tiemos a oportunidade de passar
+                  informações para o começo de carreira deles.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-17 -->
+        <section class="px-16 scroll-mt-24" id="mes-17">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-5">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >17</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Pausa comida e resenha
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -left-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Pausa comida e resenha
+                </p>
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 17 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/almoço.jpeg"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-18 -->
+        <section class="px-16 scroll-mt-24" id="mes-18">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-7 order-2 lg:order-1">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 18 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/Sesc.jpeg"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 order-1 lg:order-2">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >18</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Sesc
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -right-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Fomos ao Sesc para um tour e foi explicado que é um espaço
+                  cultural
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-19 -->
+        <section class="px-16 scroll-mt-24" id="mes-19">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-5">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >19</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Ists e Sexualidade
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -left-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  Tivemos aula com o Marcos que explicou sobre Ist (infecções
+                  sexualmente transmisiveis), como usar camisinha e como alguns
+                  troques
+                </p>
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 19 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/sexualidade.jpg"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Mês-20 -->
+        <section class="px-16 scroll-mt-24 pb-32" id="mes-20">
+          <div class="grid grid-cols-12 gap-12 items-center">
+            <div class="col-span-7 order-2 lg:order-1">
+              <div
+                class="aspect-video rounded-xl overflow-hidden bg-surface-container-high shadow-xl group"
+              >
+                <img
+                  alt="Mês 20 Image"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="img/Confras.jpeg"
+                />
+              </div>
+            </div>
+            <div class="col-span-5 order-1 lg:order-2">
+              <span
+                class="text-primary font-headline font-bold text-5xl mb-4 block"
+                >20</span
+              >
+              <h3 class="font-headline text-3xl font-bold text-on-surface mb-6">
+                Fim
+              </h3>
+              <div class="bg-surface-container-low p-8 rounded-xl relative">
+                <div class="absolute -right-2 top-8 w-1 h-12 bg-primary"></div>
+                <p class="font-body text-on-surface-variant leading-relaxed">
+                  GASTEM SUAS MOEDAS DO ROBYSON
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- Footer -->
+    <footer
+      class="ml-64 py-12 px-16 bg-surface-container-lowest border-t border-outline-variant/5"
+    >
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="text-on-surface-variant text-sm font-body">
+          © 2024 Portfólio 166. Todos os direitos reservados ao Cinematic
+          Scholar.
+        </div>
+        <div class="flex gap-6">
+          <a
+            class="text-primary hover:text-primary-container transition-colors text-xs font-label uppercase tracking-widest"
+            href="#"
+            >LinkedIn</a
+          >
+          <a
+            class="text-primary hover:text-primary-container transition-colors text-xs font-label uppercase tracking-widest"
+            href="#"
+            >GitHub</a
+          >
+          <a
+            class="text-primary hover:text-primary-container transition-colors text-xs font-label uppercase tracking-widest"
+            href="#"
+            >Behance</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
